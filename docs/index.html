@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaferScope · 晶圆缺陷暗场光学仿真</title>
+<meta name="description" content="查看 WaferScope 的实际界面、光栅近远场、40× 相机灰度与平面反射算例，下载 Windows x64 便携版。">
+<meta name="theme-color" content="#0b2129">
+<link rel="stylesheet" href="style.css"><script src="gallery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="#main" aria-label="WaferScope 首页"><i class="mark" aria-hidden="true"></i>WaferScope</a><nav aria-label="主导航"><a href="#interface">功能界面</a><a href="#cases">仿真案例</a><a href="#download">下载</a></nav><a class="github" href="https://github.com/wufansaber/waferscope-releases">GitHub ↗</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><p class="meta"><span class="dot"></span> v2026.12.07 <span class="separator">/</span> Windows x64</p>
+<h1>晶圆缺陷的<br>暗场光学仿真</h1>
+<p class="intro">在同一组照明与收光条件下，比较裸晶圆与含缺陷样品的散射场，追踪差异如何进入三路像面，最终形成相机灰度。</p>
+<div class="actions"><a class="primary" href="https://github.com/wufansaber/waferscope-releases/releases/download/v2026.12.07/WaferScope-v2026.12.07-win64.zip">下载 Windows 版 <span aria-hidden="true">↓</span></a><a class="quiet" href="#cases">浏览仿真案例 <span aria-hidden="true">↘</span></a></div></div>
+<figure class="hero-fig"><img src="assets/hemisphere.png" width="1160" height="877" alt="半球经纬网上的反射强度，最亮光斑位于斜入射的镜面反射方向。"><figcaption><span>反射远场 · 上半球投影</span><span>355 nm / P 偏振</span></figcaption></figure>
+</div></section>
+<section id="interface" class="section wrap"><div class="section-heading"><h2>功能界面</h2><p>以下截图来自 Windows 便携版的实际运行。</p></div>
+<div class="workspace"><div class="switcher" aria-label="选择功能截图">
+<button type="button" data-panel="pattern" aria-controls="panel-pattern" aria-pressed="true">周期图案与三路成像</button>
+<button type="button" data-panel="sphere" aria-controls="panel-sphere" aria-pressed="false">有限光束与单颗粒</button>
+<button type="button" data-panel="fem" aria-controls="panel-fem" aria-pressed="false">全波有限元</button></div>
+<figure class="panel" id="panel-pattern"><a href="assets/pattern-ui.png"><img src="assets/pattern-ui.png" width="1190" height="750" alt="周期图案窗口，左侧设置矩形几何与材料，右侧显示三个物镜通道的模拟 DN。"></a><figcaption><p>设置单胞尺寸、刻蚀深度与材料折射率，切换近场、连续远场及三路相机视图。图中三路共用灰度标尺。</p><a href="assets/pattern-ui.png">查看原图 ↗</a></figcaption></figure>
+<figure class="panel" id="panel-sphere"><a href="assets/sphere-ui.png"><img loading="lazy" src="assets/sphere-ui.png" width="1350" height="920" alt="开放边界单颗粒窗口设置了 266 nm 有限高斯束，可查看背景、含颗粒样品及差值像面。"></a><figcaption><p>在无限周期光栅上放置单颗粒，设置高斯束腰和入射方位，比较裸光栅、含颗粒样品及两者的相机信号差。</p><a href="assets/sphere-ui.png">查看原图 ↗</a></figcaption></figure>
+<figure class="panel" id="panel-fem"><a href="assets/fem-ui.png"><img loading="lazy" src="assets/fem-ui.png" width="1200" height="720" alt="全波 FEM 窗口展示 355 nm 照明、10 nm 球以及三个像面的功率分布。"></a><figcaption><p>实验性 FEM 模块可载入全波求解结果，检查近场、远场和三个像面，并在已有场上重新成像。</p><a href="assets/fem-ui.png">查看原图 ↗</a></figcaption></figure></div>
+</section>
+<section class="cases" id="cases"><div class="wrap section"><div class="section-heading"><h2>仿真案例</h2><a class="textlink" href="case-results.json">查看输入与数值摘要 ↗</a></div>
+<article class="feature"><div><p class="tag">S4 · 周期超胞</p><h3>100 nm 颗粒如何改变光栅散射？</h3><p>266 nm、75° 斜入射，P 偏振光照射周期 500 nm、深 100 nm 的光栅。直径 100 nm 的球与表面接触，并随超胞周期重复。</p><dl class="pair"><div><dt>裸光栅反射率</dt><dd>26.52<span>%</span></dd></div><div><dt>含颗粒反射率</dt><dd>25.69<span>%</span></dd></div></dl><p>每排从左到右分别显示裸光栅、含颗粒样品和两者的复场差所对应的强度。上排取表面上方 20 nm 的 XY 截面，下排给出离散衍射级和收光孔径。</p><details><summary>在便携包中复核</summary><p>在光栅页面载入 <code>examples/grating/contact_near_far_image</code>。输入保存在 <code>config.json</code>，反射率可在 <code>scene_report.json</code> 的 <code>diagnostics.fields</code> 中查看。</p></details></div>
+<figure class="stack"><a href="assets/grating-near.png"><img loading="lazy" src="assets/grating-near.png" width="1680" height="560" alt="裸光栅、含颗粒光栅及差值的 XY 近场图"></a><a href="assets/grating-far.png"><img loading="lazy" src="assets/grating-far.png" width="1680" height="588" alt="裸光栅、含颗粒光栅及差值的离散衍射级方向图"></a><figcaption>近场与远场分别保留原图色标，点击可查看原图。</figcaption></figure></article>
+<div class="twocards"><article class="card"><p class="tag">面阵相机 · 原始 DN</p><h3>40× 成像与灰度信噪比</h3><p>在 266 nm、75° 入射的接触颗粒超胞上，采用 NA 0.6、40× 倍率、10⁻⁶ 功率透过率和 10 µs 曝光。用 5,000 对模拟样品帧和参考帧统计 ROI 灰度差。</p>
+<figure><a href="assets/camera-dn.png"><img loading="lazy" src="assets/camera-dn.png" width="1800" height="1650" alt="三路相机的裸光栅、含颗粒与差值图，保留各通道像元和色标"></a><figcaption>每行对应一路相机。点击查看原始像元图。</figcaption></figure>
+<table><caption>模拟 ROI 灰度统计</caption><thead><tr><th>通道</th><th>平均对比量 / DN</th><th>噪声 / DN</th><th>SNR</th></tr></thead><tbody><tr><td>CH1</td><td>219.91</td><td>7.68</td><td>28.65</td></tr><tr><td>CH2</td><td>219.93</td><td>7.53</td><td>29.22</td></tr><tr><td>CH3</td><td>224.23</td><td>30.06</td><td>7.46</td></tr></tbody></table><p>CH3 的平均灰度对比量与侧路接近，但噪声约为侧路的四倍，因此 SNR 较低。</p>
+<details><summary>在便携包中复核</summary><p>打开 <code>examples/grating/contact_camera_40x</code> 的相机结果，通道统计量保存在 <code>camera_report.json</code>。SNR 为线性比值，等于平均对比量的绝对值除以帧间噪声标准差，按未取整数据计算。</p></details></article>
+<article class="card"><p class="tag">解析基准 · 平面半空间</p><h3>有限光束的反射功率</h3><p>355 nm 高斯束以 42° 入射到折射率为 1.72 + 0.04i 的均匀基底，采用 P 偏振、1 µm 束腰半径。计算每个入射波矢的菲涅耳反射后，对上半球功率积分。</p><figure><a href="assets/flat-far.png"><img loading="lazy" src="assets/flat-far.png" width="1344" height="658" alt="反射远场角谱与三路圆形收光孔径，亮斑落在正倾角通道"></a><figcaption>彩色图为反射辐射强度，曲线标出收光孔径。</figcaption></figure><dl class="measure"><div><dt>入射功率</dt><dd>1 W</dd></div><div><dt>总反射功率</dt><dd>26.62472 mW</dd></div><div><dt>相对独立角积分的偏差</dt><dd>5.1 × 10⁻¹⁵</dd></div></dl><p>该偏差量化冻结求解器在此平面基准中的数值一致性。实际系统的绝对信号还取决于材料、光路与探测器标定。</p><details><summary>在便携包中复核</summary><p>发行包的 <code>verification/release_20261207</code> 中，<code>followup_validation.json</code> 记录独立积分基准，<code>package_validation.json</code> 记录便携版复算结果。页首半球图使用同一远场，以峰值为 0 dB，显示下限为 −50 dB。</p></details></article></div></div></section>
+<section id="download" class="wrap section download"><div><p class="tag">Windows x64 · v2026.12.07</p><h2>运行 WaferScope</h2><p>完整解压 ZIP，打开 <code>WaferScope/WaferScope.exe</code>。程序包内含求解器和示例，可直接载入上述两个光栅工程。</p></div><div class="download-actions"><a class="primary" href="https://github.com/wufansaber/waferscope-releases/releases/download/v2026.12.07/WaferScope-v2026.12.07-win64.zip">下载便携包 · 569 MB <span>↓</span></a><a href="https://github.com/wufansaber/waferscope-releases/releases/download/v2026.12.07/WaferScope-User-Guide.pdf">中文操作手册 ↗</a><a href="https://github.com/wufansaber/waferscope-releases/releases/latest">最新发行版与 SHA-256 清单 ↗</a></div></section>
+</main><footer><div class="wrap"><span>WaferScope · © 2026 wufansaber</span><a href="https://github.com/wufansaber/waferscope-releases/blob/main/COPYRIGHT.md">版权与许可 ↗</a></div></footer>
+</body></html>
