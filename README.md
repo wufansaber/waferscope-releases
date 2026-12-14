@@ -6,6 +6,12 @@ WaferScope 是 Windows x64 晶圆缺陷暗场光学仿真软件，可比较裸�
 
 [![WaferScope 周期图案设置与三路相机界面](docs/assets/pattern-ui.png)](https://wufansaber.github.io/waferscope-releases/#interface)
 
+## [v2026.12.14 更新](https://github.com/wufansaber/waferscope-releases/releases/tag/v2026.12.14)
+
+在「工程 → 缺陷库」选择 15 个裸片模板或 13 个图形片模板，比较缺陷前后的近场、远场、三路像元功率和信噪比。新建工程默认使用二阶有限元。三阶精算、网格加密和弱信号的适用范围见包内 `docs/DEFECT_PRECISION_CN.md`。
+
+本版还支持矩形、十字周期图案的二维 RCWA 自动加阶，以及裸硅 PSL 的三路 NA 比较。工程文件随 Windows 便携包提供。
+
 ## 仿真案例
 
 | 案例 | 展示结果 |
